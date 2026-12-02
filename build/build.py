@@ -171,6 +171,11 @@ SOURCES = [
  ("Food Regulation Australia — Fermented beverages issues paper", "https://foodregulation.gov.au/sites/default/files/2023-09/fermented-beverages-issues-paper_0.pdf"),
  ("University of Debrecen — changes in refrigerated fresh kombucha", "https://dea.lib.unideb.hu/bitstreams/75531e32-2292-4c7b-a436-639d2b5cdcd3/download"),
  ("Beer52 — sensory description of THP (mousy)", "https://www.beer52.com/ferment/article/537/off-flavour-thp"),
+ ("Kombucha Brewers International — Kombucha Kup categories", "https://kombuchabrewers.org/kombucha-kup/"),
+ ("Malaysian Foodie — WonderBrew wins six World Kombucha Award medals (2025)", "https://www.malaysianfoodie.com/2025/11/wonderbrew-bags-6-world-kombucha-award-medals.html"),
+ ("BevNET — World Kombucha Awards 2025: 360 products, 30 judges, judging criteria", "https://bevnet.com/pr/2025/11/13/a-canadian-ginger-beer-recipe-named-best-in-the-world"),
+ ("The maple syrup odour of the candy cap mushroom (sotolon), Biochem. Syst. Ecol.", "https://doi.org/10.1016/j.bse.2012.02.027"),
+ ("IP India — Geographical Indications registry", "https://search.ipindia.gov.in/GIRPublicSearch/"),
 ]
 PROCESS = [
  ("Treat water", "Cl 0 · TDS 50–150", ""), ("Brew tea", "4–6 g/L · 90–95 °C", ""), ("Add sugar, cool", "60–80 g/L · ≤30 °C", ""),
@@ -180,6 +185,19 @@ PROCESS = [
  ("Code & retain", "Batch code · retains", ""), ("Cold store", "≤4 °C", "CCP"), ("Dispatch", "Cold chain logged", ""),
 ]
 
+INNOV_SCORE = [  # judges, drinkers, distinct, low risk, low cost, supply — first pass, 1–5
+ ("Mushroom & methi", 4, 3, 5, 3, 4, 5), ("Karnataka GI series", 4, 5, 4, 4, 3, 3),
+ ("Dhungar smoke", 3, 3, 5, 3, 5, 5), ("Single-estate tea", 5, 3, 3, 5, 3, 4),
+ ("Solera reserve", 5, 2, 5, 2, 3, 5), ("Street-drink series", 2, 5, 3, 4, 5, 5),
+ ("Sugarcane", 3, 4, 4, 2, 5, 4), ("Cascara", 4, 3, 4, 3, 4, 3), ("Forest-honey jun", 4, 4, 4, 3, 2, 3),
+ ("Hops & curry leaf", 4, 3, 4, 3, 3, 3), ("Koji amazake", 3, 3, 4, 2, 4, 4),
+ ("Colour-change serve", 1, 5, 2, 4, 4, 4), ("Porcini & pepper", 4, 2, 4, 3, 2, 2),
+]
+def innov_score():
+    rows = sorted(((n, *s, 2*(s[0]+s[1]+s[2]) + s[3]+s[4]+s[5]) for n, *s in INNOV_SCORE), key=lambda r: -r[-1])
+    return (f'<div class="ref innov"><h3>Choosing what to launch</h3><p>Score each idea 1–5 on six things. Judges, drinkers and distinctiveness count double, because they are why the idea exists; risk, cost and supply decide whether it can be made every time. Maximum 45. These are first-pass scores: redo them after each idea\'s first trial. A sensible start is one competition piece (single-estate or mushroom & methi), one customer line (GI series or street drinks), and the solera tank, because only time can make it.</p>'
+            + table(["Idea", "Judges ×2", "Drinkers ×2", "Distinct ×2", "Low risk", "Low cost", "Supply", "Score"], [tuple(map(str, r)) for r in rows], "num") + '</div>')
+
 def entries():
     out = []
     for fi, (t, short, intro, subs) in enumerate(FACTORS, 1):
@@ -187,7 +205,8 @@ def entries():
         for si, (st, sm, fields) in enumerate(subs, 1):
             dl = "".join(f'<dt>{E(k)}</dt><dd class="{"t" if k == "Target" else ""}">{E(v)}</dd>' for k, v in fields)
             es.append(f'<article class="e" id="{sid(fi, si)}"><h3><span>{fi:02d}.{si}</span>{E(st)}</h3><dl>{dl}</dl></article>')
-        out.append(f'<section class="factor" id="f{fi:02d}"><header><span class="big">{fi:02d}</span><div><h2>{E(t)}</h2><p>{E(intro)}</p></div></header>{"".join(es)}</section>')
+        extra = innov_score() if short == "Innovation Lab" else ""
+        out.append(f'<section class="factor" id="f{fi:02d}"><header><span class="big">{fi:02d}</span><div><h2>{E(t)}</h2><p>{E(intro)}</p></div></header>{"".join(es)}{extra}</section>')
     return "".join(out)
 
 def contents():
@@ -205,7 +224,7 @@ page = f"""<!doctype html>
  <p class="meta">BRWeNA · Product analysis · Draft 2 · December 2026 · Internal</p>
  <h1>The First-Sip Kombucha</h1>
  <p class="sub">Every factor that decides whether a first-time drinker loves kombucha on the first sip and wants it every day: the target, the science, the numbers, the controls.</p>
- <p class="stats"><span>{len(FACTORS)} factors</span><span>{nsub} subfactors</span><span>{nsub*6} data points</span><span>13 off-flavours</span><span>6 CCPs</span><span>12 trials</span></p>
+ <p class="stats"><span>{len(FACTORS)} factors</span><span>{nsub} subfactors</span><span>{nsub*6} data points</span><span>13 off-flavours</span><span>13 innovations</span><span>6 CCPs</span><span>12 trials</span></p>
 </header>
 
 <section class="thesis">
@@ -221,7 +240,7 @@ page = f"""<!doctype html>
   <li>Indistinguishable from the golden sample, batch after batch.</li>
   <li>≥70% of first-timers score it 7/9 or higher.</li>
  </ol>
- <p class="note">All numeric targets are starting points drawn from fermentation science and industry practice. Confirm each one on the BRWeNA bench (Section 20) and settle regulatory points with an FSSAI consultant.</p>
+ <p class="note">All numeric targets are starting points drawn from fermentation science and industry practice. Confirm each one on the BRWeNA bench (Section 21) and settle regulatory points with an FSSAI consultant.</p>
 </section>
 
 <section class="map">
@@ -233,24 +252,24 @@ page = f"""<!doctype html>
 <section class="process">
  <h2 class="label">Fig. 2 — The process, end to end</h2>
  <ol class="flow">{"".join(f'<li class="{"ccp" if c else ""}"><span>{i:02d}</span><b>{E(n)}</b><em>{E(l)}</em>{"<i>CCP</i>" if c else ""}</li>' for i, (n, l, c) in enumerate(PROCESS, 1))}</ol>
- <p class="cap">CCP = critical control point (food safety). Limits are detailed in Section 18.</p>
+ <p class="cap">CCP = critical control point (food safety). Limits are detailed in Section 19.</p>
 </section>
 
 <nav class="toc"><h2 class="label">Contents</h2><ol>{contents()}
- <li><a href="#r16"><span>16</span>Reference numbers</a><small>formulas · tables</small></li>
- <li><a href="#r17"><span>17</span>Master specification</a><small>{len(SPEC)} parameters</small></li>
- <li><a href="#r18"><span>18</span>HACCP plan</a><small>{len(HACCP)} steps</small></li>
- <li><a href="#r19"><span>19</span>Equipment</a><small>{len(EQUIP)} stations</small></li>
- <li><a href="#r20"><span>20</span>Bench trials</a><small>{len(TRIALS)} experiments</small></li>
- <li><a href="#r21"><span>21</span>Troubleshooting</a><small>{len(TROUBLE)} symptoms</small></li>
- <li><a href="#r22"><span>22</span>Glossary</a><small>{len(GLOSS)} terms</small></li>
- <li><a href="#r23"><span>23</span>Is this complete?</a><small>coverage</small></li>
- <li><a href="#r24"><span>24</span>Sources</a><small>{len(SOURCES)} references</small></li>
+ <li><a href="#r17"><span>17</span>Reference numbers</a><small>formulas · tables</small></li>
+ <li><a href="#r18"><span>18</span>Master specification</a><small>{len(SPEC)} parameters</small></li>
+ <li><a href="#r19"><span>19</span>HACCP plan</a><small>{len(HACCP)} steps</small></li>
+ <li><a href="#r20"><span>20</span>Equipment</a><small>{len(EQUIP)} stations</small></li>
+ <li><a href="#r21"><span>21</span>Bench trials</a><small>{len(TRIALS)} experiments</small></li>
+ <li><a href="#r22"><span>22</span>Troubleshooting</a><small>{len(TROUBLE)} symptoms</small></li>
+ <li><a href="#r23"><span>23</span>Glossary</a><small>{len(GLOSS)} terms</small></li>
+ <li><a href="#r24"><span>24</span>Is this complete?</a><small>coverage</small></li>
+ <li><a href="#r25"><span>25</span>Sources</a><small>{len(SOURCES)} references</small></li>
 </ol></nav>
 
 {entries()}
 
-<section class="ref" id="r16"><header><span class="big">16</span><div><h2>Reference numbers</h2><p>The arithmetic behind the targets.</p></div></header>
+<section class="ref" id="r17"><header><span class="big">17</span><div><h2>Reference numbers</h2><p>The arithmetic behind the targets.</p></div></header>
  <h3>Carbonation: bar gauge needed to hold a given CO₂ level</h3>
  <p>Use it two ways: as the forced-carbonation setting at cold temperatures, and as the pressure a sealed bottle reaches when it warms up. Computed from the standard brewing carbonation equation; values at 30–35 °C are extrapolated.</p>
  {co2_table()}
@@ -268,32 +287,32 @@ page = f"""<!doctype html>
  <p class="box">Sugar at 30 g/L → 7.5 g ≈ 30 kcal (+ a little from acids)<br>Caffeine: black tea ~2–4% caffeine, 5 g/L, ~70–80% extracted, diluted by flavouring → roughly 20–30 mg</p>
 </section>
 
-<section class="ref" id="r17"><header><span class="big">17</span><div><h2>Master specification</h2><p>Gateway SKU, starting targets.</p></div></header>
+<section class="ref" id="r18"><header><span class="big">18</span><div><h2>Master specification</h2><p>Gateway SKU, starting targets.</p></div></header>
  {table(["Parameter", "Target", "Check"], SPEC)}</section>
 
-<section class="ref" id="r18"><header><span class="big">18</span><div><h2>HACCP plan</h2><p>Draft for review with a food-safety consultant. Limits follow guidance used by kombucha regulators abroad: ferment to pH ≤4.2; if not reached within 7 days, discard.</p></div></header>
+<section class="ref" id="r19"><header><span class="big">19</span><div><h2>HACCP plan</h2><p>Draft for review with a food-safety consultant. Limits follow guidance used by kombucha regulators abroad: ferment to pH ≤4.2; if not reached within 7 days, discard.</p></div></header>
  {table(["Step", "Hazard", "Control", "Critical limit", "Monitor", "Corrective action", "Type"], HACCP, "wide")}</section>
 
-<section class="ref" id="r19"><header><span class="big">19</span><div><h2>Equipment</h2><p>For ~2,500 bottles a month.</p></div></header>
+<section class="ref" id="r20"><header><span class="big">20</span><div><h2>Equipment</h2><p>For ~2,500 bottles a month.</p></div></header>
  {table(["Station", "Items", "Note"], EQUIP)}</section>
 
-<section class="ref" id="r20"><header><span class="big">20</span><div><h2>Bench trials</h2><p>Run in order; each locks one variable before the next. Change one thing at a time.</p></div></header>
+<section class="ref" id="r21"><header><span class="big">21</span><div><h2>Bench trials</h2><p>Run in order; each locks one variable before the next. Change one thing at a time.</p></div></header>
  {table(["#", "Question", "Levels", "Read-outs", "Decision rule"], TRIALS, "wide")}</section>
 
-<section class="ref" id="r21"><header><span class="big">21</span><div><h2>Troubleshooting</h2><p>Causes listed most likely first.</p></div></header>
+<section class="ref" id="r22"><header><span class="big">22</span><div><h2>Troubleshooting</h2><p>Causes listed most likely first.</p></div></header>
  {table(["Symptom", "Likely causes", "Check first", "Fix"], TROUBLE, "wide")}</section>
 
-<section class="ref" id="r22"><header><span class="big">22</span><div><h2>Glossary</h2></div></header>
+<section class="ref" id="r23"><header><span class="big">23</span><div><h2>Glossary</h2></div></header>
  <dl class="gloss">{"".join(f"<dt>{E(a)}</dt><dd>{E(b)}</dd>" for a, b in GLOSS)}</dl></section>
 
-<section class="ref" id="r23"><header><span class="big">23</span><div><h2>Is this complete?</h2><p>For the product, yes: from water to the last sip, including safety, quality and the drinker. Some things are deliberately outside it, and some can only be settled at the bench.</p></div></header>
+<section class="ref" id="r24"><header><span class="big">24</span><div><h2>Is this complete?</h2><p>For the product, yes: from water to the last sip, including safety, quality and the drinker. Some things are deliberately outside it, and some can only be settled at the bench.</p></div></header>
  <div class="cols">
-  <div><h3>Covered</h3><ul><li>Taste target and sensory design</li><li>Microbiology and culture management</li><li>Every raw material</li><li>Fermentation control</li><li>Flavour system</li><li>Carbonation, all four routes</li><li>Alcohol compliance</li><li>13 off-flavours</li><li>Stability and cold chain</li><li>Packaging and filling</li><li>Food safety and HACCP</li><li>Measurement and QC</li><li>Sensory programme</li><li>Drinker and habit</li><li>Operations at scale</li></ul></div>
+  <div><h3>Covered</h3><ul><li>Taste target and sensory design</li><li>Microbiology and culture management</li><li>Every raw material</li><li>Fermentation control</li><li>Flavour system</li><li>Carbonation, all four routes</li><li>Alcohol compliance</li><li>13 off-flavours</li><li>Stability and cold chain</li><li>Packaging and filling</li><li>Food safety and HACCP</li><li>Measurement and QC</li><li>Sensory programme</li><li>Drinker and habit</li><li>Operations at scale</li><li>13 flavour innovations</li></ul></div>
   <div><h3>Outside this analysis</h3><ul><li>Pricing and unit economics</li><li>Brand identity and design</li><li>Distribution contracts</li><li>Fundraising</li></ul></div>
   <div><h3>Only the bench can answer</h3><ul><li>Our culture's ethanol curve</li><li>Residual CO₂ after our F1</li><li>Best endpoint pH for first-timers</li><li>Lowest sugar first-timers still love</li><li>Can first-timers tell live from stabilised?</li><li>Our real shelf life</li><li>Lab caffeine and nutrition values</li><li>FSSAI licence category (consultant)</li></ul></div>
  </div></section>
 
-<section class="ref" id="r24"><header><span class="big">24</span><div><h2>Sources</h2></div></header>
+<section class="ref" id="r25"><header><span class="big">25</span><div><h2>Sources</h2></div></header>
  <ol class="src">{"".join(f'<li><a href="{u}">{E(t)}</a></li>' for t, u in SOURCES)}</ol>
  <p class="note">Carbonation figures use the standard brewing carbonation equation. Off-flavour thresholds are approximate values reported for beer and wine. Starting targets reflect common fermentation practice and must be verified on the bench.</p></section>
 

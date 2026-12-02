@@ -4,8 +4,9 @@
 A single-page, black-and-white analysis of everything that makes BRWeNA kombucha a drink a first-time kombucha drinker loves on the first sip and wants daily: taste target, microbiology, raw materials, fermentation, flavour, fizz, alcohol control, off-flavours, stability, packaging, food safety, QC, sensory, the drinker, operations. BRWeNA is a Bengaluru kombucha brand (co-founders Saurabh and Prerna), planning a nano brewery near Budigere Cross at ~2,500 bottles/month.
 
 ## Files
-- `build/content.py` — **all the analysis text**. 15 factors → 121 subfactors, each with 6 fields (Science · Why it matters · Target · Measure · Control · Failure → fix; off-flavours use Tastes like · Compound · Cause · Catch it · Prevent · If found).
-- `build/build.py` — generates `index.html`: radial map (Fig. 1), process flow (Fig. 2), factor entries, and reference sections 16–24 (CO₂ pressure table, priming→alcohol table, formulas, master spec, HACCP, equipment, bench trials, troubleshooting, glossary, coverage, sources). Tables for these live in build.py.
+- `build/content.py` — **all the analysis text**. 16 factors → 134 subfactors, each with 6 fields (Science · Why it matters · Target · Measure · Control · Failure → fix; off-flavours use Tastes like · Compound · Cause · Catch it · Prevent · If found; factor 16, Flavour Innovation Lab, uses The idea · For the judges · For drinkers · How to make it · Watch out · First trial). The innovation scoring table (`INNOV_SCORE`) lives in build.py.
+- Live site: https://fractalsaurabh0710.github.io/first-sip-kombucha/ (GitHub Pages from `main`; push to publish).
+- `build/build.py` — generates `index.html`: radial map (Fig. 1), process flow (Fig. 2), factor entries, and reference sections 17–25 (CO₂ pressure table, priming→alcohol table, formulas, master spec, HACCP, equipment, bench trials, troubleshooting, glossary, coverage, sources). Tables for these live in build.py.
 - `index.html` — generated output. **Never edit by hand**; edit content.py/build.py and rebuild.
 - `styles.css` — all styling.
 
@@ -38,7 +39,7 @@ python build/build.py
 ## After any change
 1. Rebuild.
 2. Open `index.html`; check the radial map labels don't collide or overflow (more subfactors per factor = tighter spacing; map geometry is in `radial_map()`), and check a phone-width view.
-3. Section numbers are referenced inside the text ("see Section 16", "see 05.5") — if you add, remove or reorder factors, update those cross-references.
+3. Section numbers are referenced inside the text ("see Section 17", "see 05.5") — if you add, remove or reorder factors, update those cross-references.
 
-## Open work (from Section 23)
-Bench trials T1–T12 in Section 20 will replace starting targets with BRWeNA's own numbers: culture ethanol curve, residual CO₂ after F1, best endpoint pH for first-timers, lowest acceptable sugar, live vs stabilised, real shelf life, lab caffeine/nutrition, FSSAI category.
+## Open work (from Section 24)
+Bench trials T1–T12 in Section 21 will replace starting targets with BRWeNA's own numbers: culture ethanol curve, residual CO₂ after F1, best endpoint pH for first-timers, lowest acceptable sugar, live vs stabilised, real shelf life, lab caffeine/nutrition, FSSAI category.
